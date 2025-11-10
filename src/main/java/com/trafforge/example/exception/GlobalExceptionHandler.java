@@ -27,21 +27,22 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Object> handleStudentNotFoundException(StudentNotFoundException exception) {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(exception.getMessage());
+                .body(new ExceptionModelDto(HttpStatus.INTERNAL_SERVER_ERROR.value(),LocalDateTime.now(),exception.getMessage(),null));
     }
 
     @ExceptionHandler({NoFieldsToUpdateException.class})
     public ResponseEntity<Object> handleStudentNotFoundException(NoFieldsToUpdateException exception) {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(exception.getMessage());
+                .body(new ExceptionModelDto(HttpStatus.INTERNAL_SERVER_ERROR.value(),LocalDateTime.now(),exception.getMessage(),null));
+
     }
 
     @ExceptionHandler({NoSuchFieldException.class})
     public ResponseEntity<Object> handleStudentNotFoundException(NoSuchFieldException exception) {
         return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ExceptionModelDto(500,LocalDateTime.now(),exception.getMessage(),null));
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ExceptionModelDto(HttpStatus.NOT_FOUND.value(),LocalDateTime.now(),exception.getMessage(),null));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -55,6 +56,6 @@ public class GlobalExceptionHandler {
                     var errorMessage = error.getDefaultMessage();
                     errors.put(fieldName, errorMessage);
                 });
-        return new ResponseEntity<>(new ExceptionModelDto(400,LocalDateTime.now(),"Error with data passed",errors), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(new ExceptionModelDto(HttpStatus.METHOD_NOT_ALLOWED.value(),LocalDateTime.now(),"Error with data passed",errors), HttpStatus.BAD_REQUEST);
     }
 }
